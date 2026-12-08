@@ -7,5 +7,6 @@ Read the error before acting; three different things have been called "session e
 - The connector disappears from the client or sticks on the wrong login: the client's OAuth cache. Remove and re-add the connector in the client.
 - `Formify API error (4xx): ...`: validation, missing permission or an object that does not exist; the message is Formify's own. Fix the input; never retry the same call unchanged.
 - `Formify API error (500)`: one retry after a few seconds; seen once on `get_link` right after `create_link` and once on `create_document`.
-- HTTP 429 `Too many requests`: 60 calls per minute per session. Wait a minute.
+- HTTP 429 `Too many requests`: 60 calls per minute per login, not per session. Wait a minute,
+  then continue; a listing goes on from the same `nextOffset`, not from the start.
 Tell the user which call failed and what you are doing: retry once, or leave the PDF and `signatures.json` for a manual upload. Never claim a document was sent unless `send_draft` returned success.

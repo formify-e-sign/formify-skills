@@ -197,8 +197,9 @@ status, its field values and its signed copy all work as on any other document.
 no trace at all, so "nobody has signed" and "nobody finished" cannot be told apart. Report it
 that way rather than implying nobody looked.
 
-The listing paginates: follow `nextOffset` until it comes back null, and never stop at a short
-page — a page with fewer items than the limit is not proof it is the last one.
+The listing comes newest first, so the latest signers are on the first page. To count them, or
+to be sure nobody is missing, follow `nextOffset` until it comes back null; a page with fewer
+items than the limit is not proof it is the last one.
 
 Everything after that — reading a signed copy, checking field values — is
 `formify-track-signatures`.

@@ -107,8 +107,9 @@ to redo.
 
 **Drafted here.** Build it with `formify-pdf-forms`, then continue from route 3 or 4.
 
-**From a draft saved earlier.** Find it with `list_drafts` (follow `nextOffset` to the end),
-let the user pick by name, then read it with `get_draft` before anything else.
+**From a draft saved earlier.** Find it with `list_drafts`, which lists newest first, and let
+the user pick by name; read further pages only if the draft they mean is not there. Then read
+it with `get_draft` before anything else.
 
 **From something already sent.** A document that went out before can be copied
 (`duplicate_document`; a draft with `duplicate_draft`) — its file,

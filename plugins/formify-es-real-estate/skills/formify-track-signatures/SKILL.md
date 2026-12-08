@@ -51,11 +51,18 @@ irreversible.
 If the user does not know which document they mean, list recent documents and let them pick
 by name. Never show internal IDs; those are for tool calls.
 
-**Every list is paginated, and a short page does not mean the last page.** A listing returns
-a `nextOffset`; keep asking with it until it comes back null. A page may hold fewer items than
-the limit and still have more behind it — that is normal, not the end. Stopping at the first
-short page is how "you have three documents out for signature" gets said to someone who has
-eleven, and nothing about the answer looks wrong.
+**Ask for the documents the question is about.** `list_documents` filters on the server on
+`status`, `createdAfter` and `createdBefore`, alone or combined. "Sent this week and still
+waiting" is one call: status `awaiting_signatures` and `createdAfter` set to the start of the
+week. A date without a time zone is read as UTC.
+
+**Lists come newest first, so read only as far as the question reaches.** A question about a
+recent period is answered once a page reaches older items, and a search for one document once
+it turns up. Follow `nextOffset` until it comes back null only when the answer depends on the
+whole list: a count, "all of them", or being sure that something is not there. A page may
+hold fewer items than the limit and still have more behind it, so a short page is never the
+end. Stopping at one is how "you have three documents out for signature" gets said to someone
+who has eleven, and nothing about the answer looks wrong.
 
 ## Procedure
 
@@ -84,7 +91,14 @@ Document statuses and what they permit:
 | `awaiting_signatures` | One or more signees have not signed | Remind, repair, cancel |
 | `completed` | All signees have signed | Read field values, download, delete |
 | `revoked` | Cancelled | Delete |
+| `expired` | Not signed by everyone within 90 days of being sent | Read it, or cancel and then delete it. No reminder, repair, personal link, field change or copy: send a new document |
 | `deleted` | Deleted | Nothing further |
+
+**When the question covers several documents** ("which ones are still waiting?", "what did we
+send last week?"), start from a filtered `list_documents`. Each entry carries the document's
+name, `createdAt` and `status`, so the list alone says which documents and how many. Call
+`get_document` only for the documents whose signers the user wants to see, never for every
+entry.
 
 **A document signed through a public link will not be in that list.** `list_documents` holds
 what the user *sent* to named people. A public link — one reusable link anyone may open —
@@ -97,7 +111,8 @@ document identifier. `list_links` needs the `publicLinks` capability.
 **Only completed submissions are listed.** Someone who opened the link and abandoned it
 half-filled leaves no trace, so "nobody has signed" and "nobody finished" are the same answer
 here, and there is no way to tell them apart. Say it that way rather than implying nobody
-looked. Follow `nextOffset` until it is null, never stopping at a short page. Everything about
+looked. To count submissions, or to be sure none is missing, follow `nextOffset` until it is null; a
+short page is not the end. Everything about
 the link itself — switching it off, editing it, what it costs — is `formify-share-link`.
 
 ### 2. Remind only the people who have not signed
@@ -263,6 +278,7 @@ whether it has been signed. That sentence is the whole value of the step.
 | Field values will not change | Someone has signed | The window closed. A correction now needs a new document. |
 | A document the user swears they sent is not in the list | Either the listing stopped at a short page, or it went out as a public link | Follow `nextOffset` to the end first; then check their links and read that link's documents. |
 | A link's form was opened but nothing is listed | Only completed submissions are recorded | Say that nobody has finished. An abandoned half-filled form leaves no trace either way. |
+| A call fails with "Too many requests" | More than 60 requests in one minute on this login | Wait a minute, then continue from the same `nextOffset`. Do not start the list over. If the list can be filtered, filter it. |
 
 ## References
 
