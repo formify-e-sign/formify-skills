@@ -47,6 +47,14 @@ jobs:
             diff -r "$d" "skills/$(basename "$d")" > /dev/null || { echo "$d differs from skills/$(basename "$d") - run the plugin sync before releasing"; exit 1; }
           done
 
+      - name: Core directory submission contains no images or fonts
+        run: |
+          assets="$(find plugins/formify -type f \( -iname '*.png' -o -iname '*.gif' -o -iname '*.svg' -o -iname '*.jpe*g' -o -iname '*.webp' -o -iname '*.avif' -o -iname '*.ico' -o -iname '*.woff*' -o -iname '*.ttf' -o -iname '*.otf' -o -iname '*.eot' \) -print)"
+          if [ -n "$assets" ]; then
+            printf 'Unexpected assets in Formify Core:\n%s\n' "$assets"
+            exit 1
+          fi
+
       - name: Agent Plugins 1.0.0 schema
         run: |
           curl -sfL https://agent-plugins.org/schemas/1.0.0/plugin.schema.json -o /tmp/plugin.schema.json

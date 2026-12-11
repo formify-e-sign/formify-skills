@@ -121,6 +121,9 @@ For a complete listing, follow `nextOffset` until null. Everything about the lin
 
 Reminders are the most-asked and most-mishandled action.
 
+- To find reminder candidates across documents, use `list_documents` with
+  `status: awaiting_signatures` and `includeSignees: true`. After the user picks a
+  document, call `get_document` for current status and reminder cooldowns.
 - The document must be `awaiting_signatures`. **Any other status returns 403** — say why
   and stop rather than retrying.
 - Include only signers whose `signatureStatus` is `awaiting_signature`. Never include
