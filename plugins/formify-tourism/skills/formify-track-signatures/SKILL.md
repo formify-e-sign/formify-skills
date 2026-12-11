@@ -3,12 +3,12 @@ name: formify-track-signatures
 description: 'Track who has signed, remind them, get notified, fix a wrong recipient, change a field value or cancel a send. Use after sending for signature. Triggers: "who has signed", "send a reminder", "notify me when signed", "wrong email address", "cancel the signing", "signed copy", "vem har signerat", "påminnelse", "återkalla", "quién ha firmado". Not for sending: formify-send-contract.'
 license: MIT
 metadata:
-  version: "1.8.3"
+  version: "1.8.4"
 ---
 
 # After the document was sent
 
-Version 1.8.3. If asked which version you are, quote this line.
+Version 1.8.4. If asked which version you are, quote this line.
 
 ## Purpose
 
@@ -51,18 +51,17 @@ irreversible.
 If the user does not know which document they mean, list recent documents and let them pick
 by name. Never show internal IDs; those are for tool calls.
 
-**Ask for the documents the question is about.** `list_documents` filters on the server on
-`status`, `createdAfter` and `createdBefore`, alone or combined. "Sent this week and still
-waiting" is one call: status `awaiting_signatures` and `createdAfter` set to the start of the
-week. A date without a time zone is read as UTC.
+**Filter on the server.** `list_documents` combines `status`, `createdAfter`,
+`createdBefore` and `signeeEmail`. A date without a time zone is read as UTC. Use
+`signeeEmail` for the whole email address, case-insensitively. Previous addresses can match
+after an update. There is no partial email or name filter.
 
-**Lists come newest first, so read only as far as the question reaches.** A question about a
-recent period is answered once a page reaches older items, and a search for one document once
-it turns up. Follow `nextOffset` until it comes back null only when the answer depends on the
-whole list: a count, "all of them", or being sure that something is not there. A page may
-hold fewer items than the limit and still have more behind it, so a short page is never the
-end. Stopping at one is how "you have three documents out for signature" gets said to someone
-who has eleven, and nothing about the answer looks wrong.
+**Count without paging.** Set `includeTotal: true` and use the response's top-level
+`total` for the count across all pages of that filtered list. It costs about one extra page.
+
+**Lists come newest first.** Stop once a recent-period listing reaches older items, or
+when a search finds the requested document. For all results or to confirm absence,
+follow `nextOffset` until null. A short page can still have more results.
 
 ## Procedure
 
@@ -94,11 +93,14 @@ Document statuses and what they permit:
 | `expired` | Not signed by everyone within 90 days of being sent | Read it, or cancel and then delete it. No reminder, repair, personal link, field change or copy: send a new document |
 | `deleted` | Deleted | Nothing further |
 
-**When the question covers several documents** ("which ones are still waiting?", "what did we
-send last week?"), start from a filtered `list_documents`. Each entry carries the document's
-name, `createdAt` and `status`, so the list alone says which documents and how many. Call
-`get_document` only for the documents whose signers the user wants to see, never for every
-entry.
+**When the question covers several documents**, start with a filtered `list_documents`.
+The basic rows give name, `createdAt` and status. Set `includeSignees: true` when the user
+asks who signed or who still needs to sign. It adds `signeeDetails` (ID, name, email,
+`signatureStatus` and `signedAt`) for up to 50 documents per call. For outstanding
+signatures, combine it with `status: awaiting_signatures` and look for each signee's
+`awaiting_signature` status. Use it only when needed because it adds latency and rate-limit
+cost. Use `get_document` for phone, signature type, placement, signing order and cooldowns,
+and before any reminder, repair, cancellation or deletion.
 
 **A document signed through a public link will not be in that list.** `list_documents` holds
 what the user *sent* to named people. A public link — one reusable link anyone may open —
@@ -111,9 +113,9 @@ document identifier. `list_links` needs the `publicLinks` capability.
 **Only completed submissions are listed.** Someone who opened the link and abandoned it
 half-filled leaves no trace, so "nobody has signed" and "nobody finished" are the same answer
 here, and there is no way to tell them apart. Say it that way rather than implying nobody
-looked. To count submissions, or to be sure none is missing, follow `nextOffset` until it is null; a
-short page is not the end. Everything about
-the link itself — switching it off, editing it, what it costs — is `formify-share-link`.
+looked. Use `includeTotal: true` on `list_link_documents` to count submissions and
+`includeSignees: true` to identify signers. Public-link names and emails can be empty.
+For a complete listing, follow `nextOffset` until null. Everything about the link itself — switching it off, editing it, what it costs — is `formify-share-link`.
 
 ### 2. Remind only the people who have not signed
 

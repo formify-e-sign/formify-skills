@@ -1,5 +1,3 @@
-<img src="assets/icon-128.png" alt="" width="72" align="left" hspace="16">
-
 # Formify Core
 
 **Ask an AI assistant to get something signed, and it knows how.**
