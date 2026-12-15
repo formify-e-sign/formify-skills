@@ -2,7 +2,7 @@
 
 Step 5, rung 3. Use this when no already-present library from the closed list can complete
 the selected route, but `python3` answers with
-a version. Nothing is installed. The script below was run unchanged on Python 3.9.6 (a Mac
+a version. Nothing is added. The script below was run unchanged on Python 3.9.6 (a Mac
 with the developer tools and nothing else) and on 3.12, produced byte-identical files, and
 `pypdf` read every field back with the right type and flags. Preview, Chrome and Acrobat
 draw the fields because the file asks the viewer to build appearances.
@@ -18,7 +18,7 @@ draw the fields because the file asks the viewer to build appearances.
 | Western European characters: `š ž å ä ö é ü ñ` | `č ć đ ł ř ő` — Helvetica in WinAnsi has no glyph, and the file replaces them with `?` |
 
 That last line decides. Croatian, Polish, Czech or Hungarian page text needs an embedded
-font, which is rung 4 with the user's yes or rung 5. Do not ship a document with `?` in it.
+font, which this rung does not have: use the hand-over (rung 4). Do not ship a document with `?` in it.
 
 ## Rules the script already follows — keep them when you change it
 
@@ -211,4 +211,4 @@ if __name__ == "__main__":
    caption should sit under empty space.
 
 Say which rung produced the file, and — if the document is going to a language outside
-WinAnsi — say that this file cannot carry it and offer rung 4 or the hand-over.
+WinAnsi — say that this file cannot carry it and offer the hand-over (rung 4).
