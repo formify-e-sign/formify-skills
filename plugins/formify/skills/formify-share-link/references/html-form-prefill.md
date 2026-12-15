@@ -2,8 +2,8 @@
 
 Lookup material for step 8 of `SKILL.md`. Every statement here comes from the Formify MCP
 server's tool descriptions (MCP 1.4.0: `get_link_prefill`, `set_link_prefill_website`,
-`remove_link_prefill_website`), the developer guide at
-developers.formify.eu/guides/html-form-prefill, and an end-to-end test on 23 November 2026.
+`remove_link_prefill_website`), the Formify developer guide on
+HTML form prefill, and an end-to-end test on 23 November 2026.
 
 ## What it is
 
@@ -31,7 +31,7 @@ carries from creation, which are one starting point shared by everyone.
 | `websites[]` | `website` (the host), `fields` (its allowed keys), `createdAt`, `userId` (who allowed it), `formHtml`, `instructions`. |
 
 `set_link_prefill_website` accepts a full address and keeps only the host:
-`http://localhost:3000/signup` is stored as `localhost`.
+a signup page on localhost, port 3000, is stored as `localhost`.
 
 ## Field keys and ambiguity
 
@@ -46,11 +46,11 @@ affected and that the fix is a rename in the PDF. After uploading the corrected 
 
 ## Website rules
 
-- **The host, exactly as visitors see it.** `www.example.com` and `example.com` are two
-  different websites. Each needs its own `set_link_prefill_website` call. If the site is
+- **The host, exactly as visitors see it.** A domain with the www prefix and the same domain
+  without it are two different websites. Each needs its own `set_link_prefill_website` call. If the site is
   reachable on both, allow both, or ask which one the form is on.
 - **Only the host counts**, not the port and not the page path.
-- **`localhost` is supported** for testing, on any port (`localhost:3000`). `127.0.0.1` is a
+- **`localhost` is supported** for testing, on any port. The loopback IP address is a
   different host, and a form opened straight from disk sends no origin and gets nothing. Tell
   the user to remove `localhost` after testing: while it is allowed, anyone can prefill the
   link from their own machine.

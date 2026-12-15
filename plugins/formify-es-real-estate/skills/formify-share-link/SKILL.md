@@ -3,12 +3,12 @@ name: formify-share-link
 description: 'Publish one reusable signing link anyone can sign, and let a website''s HTML form prefill it. Use when signers are unknown, a link goes on a website or QR code, a webform should open it prefilled, to read what it collected or to switch a link off. Triggers on "public link", "signing link", "put it on our website", "HTML form prefill", "signeringslänk", "förifyll formulär", "enlace público", "enlace para firmar", "prellenar formulario". Not for named signers: see formify-send-contract.'
 license: MIT
 metadata:
-  version: "1.8.5"
+  version: "1.8.6"
 ---
 
 # Publish a document as one signing link
 
-Version 1.8.5. If asked which version you are, quote this line.
+Version 1.8.6. If asked which version you are, quote this line.
 
 ## Purpose
 
@@ -315,7 +315,7 @@ way to tell them apart.
 | The user expected invitations to go out | A link invites nobody by design | Say the link is live and hand them the URL to share. |
 | Prefill refused or unavailable | `htmlFormPrefill` is false, the link is `processing`, or the caller is not the owner (`canEdit: false`) | Say which. Do not offer prefill on an account without it. Wait and read again while `processing`. |
 | A field cannot be selected for prefill | It is `ambiguous`: it shares a key with another field | Rename one of them in the PDF, upload the new file, read `get_link_prefill` again. |
-| The form opens the link with empty fields | The website is not allowed, `www.` differs from the allowed host, or the page hides its referrer | Read the `X-Formify-Prefill` header of the submission (`references/html-form-prefill.md`). `www.example.com` and `example.com` are different websites. |
+| The form opens the link with empty fields | The website is not allowed, `www.` differs from the allowed host, or the page hides its referrer | Read the `X-Formify-Prefill` header of the submission (`references/html-form-prefill.md`). A domain with and without the www prefix counts as two websites. |
 | Prefill stopped matching after a new PDF | Keys can change with the document | Read `get_link_prefill` again, re-check each website's field list, hand over fresh instructions. |
 | The copy of a link does not prefill | Websites are not carried over by a duplicate | Allow each website again on the copy. |
 | Everyone after the first signer is blocked at payment | The payment link is single-use | A public link needs a multiple-use payment link. It is changed in the Formify client. |
