@@ -1,7 +1,7 @@
 # The hand-over: document plus field specification
 
-Step 5, rung 5 — used when nothing here can write a PDF: no library from the closed list, no
-Python. It is also the companion to every PDF built on rung 3 or 4, so the recipient can check
+Step 5, rung 4 — used when nothing here can write a PDF: no library from the closed list, no
+Python. It is also the companion to every PDF built on rung 3, so the recipient can check
 what was built. It has one shape. Do not improvise another: the fixed shape is what lets a
 colleague, a different assistant or Formify's own tooling finish the document without asking
 a single question.

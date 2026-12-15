@@ -207,10 +207,10 @@ template and its own rendering script: fill the existing template without compos
 redesigning its HTML layout, and use that script to render it and then add real AcroForm
 fields with `pypdf`.** This is an optional route only where those files and code execution
 are available. The script may use an already-present Chrome, Edge, Chromium, WeasyPrint or
-wkhtmltopdf; it installs nothing. Its Python PDF dependencies are limited to already-present
+wkhtmltopdf; it adds nothing to the machine. Its Python PDF dependencies are limited to already-present
 `pypdf` and `pdfplumber`. If the renderer or a required dependency is missing, use the closed
 library list below, then the standard-library route within its limits, then the hand-over
-with full text and field specification; this exception skips the install rung. Check the
+with full text and field specification. Check the
 final fields and every page under step 7. All other documents follow the generic ladder:
 
 1. **A document-authoring capability available here** — use it, and set the field flags
@@ -231,22 +231,7 @@ final fields and every page under step 7. All other documents follow the generic
    font: Helvetica in WinAnsi, so page text and typed values are confined to Western
    European characters (`š ž å ä ö é` yes; `č ć đ ł ř` no) and there are no images. Where
    the document fits inside that, this rung *is* the finished PDF.
-4. **An isolated install, only for the generic route and after the user's explicit yes.**
-   Sector-template workflows skip this rung. An installer may run only when all of these hold:
-   - Rung 3 cannot carry the document — glyphs outside WinAnsi, an image, a letterhead — or
-     the user asked for more than plain text.
-   - A Python interpreter already exists. Python itself is never installed, and neither is a
-     browser, a system package, or anything through `brew`, `apt` or `winget`.
-   - You asked in one line, naming exactly what goes where — *"I would install `reportlab`
-     and `pypdf` into a folder next to this document. It touches nothing else on this
-     computer. Go ahead?"* — and the user said yes **to that question, in this
-     conversation**. "Use whatever you need", said before the question existed, is not a yes.
-   - The install is isolated: a virtual environment in the working folder. Never the system
-     interpreter, never `--user`, never a global tool.
-
-   What you install exists only on this machine and in this session. Say so, so nobody is
-   surprised when a later run somewhere else lands on rung 3 or 5.
-5. **Hand over the document plus a complete field specification**, in the fixed shape in
+4. **Hand over the document plus a complete field specification**, in the fixed shape in
    `references/hand-over.md`: the full text, one row per field, the signature areas, and the
    one step that remains. This is a real deliverable — another person or another tool
    finishes it, and nothing has been lost. On a computer with no Python at all, which is
@@ -258,7 +243,7 @@ produce, and name the one step that remains.
 **A bilingual document is two columns**, master language left, translation right, the same
 clause on the same row. Build the clause table one clause per row and let rows break between
 pages; never stack the translation under the master because a row ran long. Only the hand-over
-(rung 5) may list clauses stacked, master then translation, and it says so. The table recipe is
+(rung 4) may list clauses stacked, master then translation, and it says so. The table recipe is
 in `references/bilingual-table.md`.
 
 ### 6. Leave the signature space empty
@@ -342,8 +327,8 @@ into some other chatbot. Whether the account has it is checked at sending time, 
 | An amount in the document the user never said | A figure was derived | Step 2: print what was given, once, and refer to the box. |
 | Two fields fill at once | They share a name | Rename. Uniqueness is per document. |
 | An accented character is missing from the page | The font lacks that glyph | Choose a family that covers the language, and say which. |
-| A required renderer or library is missing | The selected route is unavailable in this environment | Sector-template route: try the already-present closed-list libraries, then rung 3, then rung 5; never install. Generic route: rung 3 first, then rung 4 only after an explicit yes to a named list. |
-| No way to produce a PDF here | No renderer, no library, and no Python | Step 5, rung 5. Deliver the specification in the fixed shape; do not claim a PDF was made. |
+| A required renderer or library is missing | The selected route is unavailable in this environment | Try the already-present closed-list libraries, then rung 3, then rung 4. Nothing is added to the machine. |
+| No way to produce a PDF here | No renderer, no library, and no Python | Step 5, rung 4. Deliver the specification in the fixed shape; do not claim a PDF was made. |
 
 ## References
 
@@ -354,10 +339,10 @@ into some other chatbot. Whether the account has it is checked at sending time, 
 - **`references/signature-space.md`** — how much room a signature needs and how placement is
   chosen at sending time. Open it when the user wants the signature in a specific position.
 - **`references/stdlib-pdf.md`** — the standard-library recipe for rung 3: a fillable PDF with
-  text fields, checkboxes and dropdowns from any Python, nothing installed, and how to check it.
+  text fields, checkboxes and dropdowns from any Python, with no extra library, and how to check it.
   Open it when no already-present library from the closed list can complete the selected route.
 - **`references/hand-over.md`** — the fixed shape of the text-plus-specification deliverable
-  for rung 5, and the companion to every PDF built on rung 3 or 4. Open it whenever no PDF can
+  for rung 4, and the companion to every PDF built on rung 3. Open it whenever no PDF can
   be written here.
 - **`references/bilingual-table.md`** — the two-column clause table: one clause per row in both
   languages, rows breaking between pages, and when stacking is allowed. Open it for any document

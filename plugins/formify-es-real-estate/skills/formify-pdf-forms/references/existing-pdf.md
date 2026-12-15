@@ -24,10 +24,8 @@ The closed list from `SKILL.md` step 5: `reportlab`, `pypdf`, `pdfplumber`, `pyp
 
 - **Write the code yourself.** These libraries are enough to do everything below; you do not
   need a recipe to copy, you need to know which traps are there.
-- **No installer without the user's explicit yes** to a named list of packages in a named
-  folder, and never Python itself, a browser or a system package. The whole rule, with the
-  standard-library rung that needs no install at all, is step 5 of `SKILL.md`. What you
-  install exists only on this machine and in this session.
+- **Nothing is added to the machine.** Work with what is already present; the standard-library
+  rung and the hand-over are in step 5 of `SKILL.md`.
 - **`pymupdf` / `fitz` is forbidden** even when already present: AGPL.
 - **Do not print or convert the user's PDF through HTML.** Add real AcroForm fields directly
   to the original PDF. The fixed sector-template exception in `SKILL.md` step 5 applies
